@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div class="main min-h-screen w-full bg-black">
+        <div class="">
+            <form action="/create" method="post" class="input flex text-white flex-col p-10 gap-2  ">
+            <input type="text" class="bg-white text-black outline-none  rounded px-5 py-2" placeholder="Enter your title" name="title">
+
+            <textarea id="" class="bg-white text-black rounded  outline-none resize-none px-5 py-2" placeholder="Enter details" name="details"></textarea>
+
+            <button class="text-black bg-white p-2 rounded-xl w-40">Add Notes</button>
+            </form>
+        </div>
+        <div class="card  px-10 py-2 flex gap-5">
+            <% if(files.length > 0) { %>
+                <% files.forEach((elem) => {%>
+                    <div class="rounded min-w-65 bg-white px-2 py-1">
+                        <h2 class="text-black text-sm"><%= elem %></h2>
+                       <div class="flex justify-between items-center mt-3">
+                           <a class="text-blue-600 text-sm" href="/file/<%= elem %>">Read More.</a>
+                           <a class="text-green-600" href="/edit/<%= elem %>">Edit</a>
+                           <a class="text-red-600" href="/remove/<%= elem %>">Remove</a>
+                       </div>
+                    </div>
+               <% }) %>
+          <%} else{ %>
+            <h1 class="text-white text-xl font-bold">No task yet.</h1>
+          <%} %>            
+        </div>
+    </div>
+</body>
+</html>

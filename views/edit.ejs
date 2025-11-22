@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+  <div class="main h-screen w-full bg-black p-10 text-white">
+    <a class="text-xl font-black bg-green-600 px-3 py-2 rounded" href="/">Home</a>
+    <form action="/edit" method="post" class="input flex text-white flex-col mt-5 w-1/4 gap-2  ">
+      <input type="text" class="bg-white text-black outline-none  rounded px-5 py-2" placeholder="Previous Name" name="previous" value="<%= filename %>" disabled = "true">
+      <input type="text" class="bg-white text-black outline-none  rounded px-5 py-2" placeholder="New Name" name="new">
+      <button class="text-black bg-purple-300 p-2 rounded-xl w-40 font-medium">Change Name</button>
+    </form>
+  </div>
+</body>
+
+</html>
